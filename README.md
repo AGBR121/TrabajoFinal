@@ -4,23 +4,34 @@ Repositorio del trabajo final de **IS714 Ingeniería del Software I** (Universid
 
 **Equipo:** Angel Gabriel Burbano y Juan José Gálvez.
 
-El trabajo gira alrededor de una app de microcréditos y cubre, para dos casos de uso, la especificación de requerimientos, el diseño GRASP con el patrón Controlador, el diseño de las siete pruebas antes del código y una construcción de referencia:
+El trabajo gira alrededor de una plataforma de microcréditos y documenta, para dos casos de uso, la especificación de requerimientos, el diseño GRASP, las pruebas escritas antes del código y la validación de una implementación de referencia:
 
 | Caso de uso | Alcance en este repositorio |
 | :--- | :--- |
 | **CU01 Registrar cliente** | Especificación, diseño, pruebas y código (`microcreditos/clientes.py`). |
 | **CU03 Evaluar solicitud** | Especificación, diseño, pruebas y código (`microcreditos/evaluacion.py`). |
 
-> **Estado:** borrador para revisión del equipo. Quedan marcas `[VALIDAR]` abiertas, por lo que el documento **no es una versión final, aprobada ni contractual**. La entrega cubre 2 de los 4 casos de uso de la rúbrica.
+> **Estado:** documento consolidado **V21**, con evidencia real de pruebas. Quedan marcas `[VALIDAR]` abiertas, por lo que el trabajo **no es una versión final, aprobada ni contractual**. La entrega cubre 2 de los 4 casos de uso de la rúbrica.
 
 ---
 
 ## Por dónde empezar
 
-1. **`entrega/Documento_Formal.md`** es la fuente maestra. Si solo se va a leer un archivo, es este. Su versión impresa es `entrega/Documento_Formal.pdf`.
-2. **`entrega/LEEME.md`** explica cómo leer la entrega original de las fases 1 y 2.
-3. **`contexto_IS714_trabajo_final.md`** reúne el material y las reglas del curso. Es el insumo de referencia, no el entregable.
-4. **`entrega/evidencia/resultados_cp.md`** muestra el resultado real de cada caso de prueba contra el código actual.
+1. **`trabajo_final_is714_cu01_y_cu03 V21.md`** es el documento maestro consolidado. Si solo se va a leer un archivo, es este.
+2. **`Trabajo Final IS714 - CU01 y CU03 V21.pdf`** es su versión imprimible.
+3. **`entrega/evidencia/resultados_pytest.md`** contiene la ejecución completa de pytest: resumen, detalle por nivel y motivos de las omisiones.
+4. **`entrega/microcreditos/`** y **`entrega/tests/`** contienen el código y las pruebas congeladas.
+5. **`Catalogo Maestro Requerimientos CU.md`** es el catálogo de requerimientos usado como referencia.
+
+---
+
+## Cambios recientes
+
+- Se consolidó el documento del trabajo en **`trabajo_final_is714_cu01_y_cu03 V21.md`** y su PDF **`Trabajo Final IS714 - CU01 y CU03 V21.pdf`**.
+- La versión V21 reemplaza a `entrega/Documento_Formal.md`, `entrega/Documento_Formal.pdf` y `entrega/LEEME.md`, que ya no están en el árbol de trabajo. Siguen disponibles en el historial de Git.
+- Se agregó **`entrega/evidencia/resultados_pytest.md`** con la ejecución real: **60 pruebas pasan, 5 se omiten, 0 fallan y 0 errores**.
+- Se conservan el código de `microcreditos/`, las pruebas de `tests/`, las demos, los diagramas, la trazabilidad y los logs de evidencia.
+- Se actualizó `entrega/trazabilidad/matriz.csv`.
 
 ---
 
@@ -28,53 +39,39 @@ El trabajo gira alrededor de una app de microcréditos y cubre, para dos casos d
 
 ```text
 TrabajoFinal/
-├── README.md                              ← este archivo
-├── contexto_IS714_trabajo_final.md        ← contexto y reglas del curso (fuente de verdad)
-├── prompt_trabajo_final_CU01_CU03.md      ← prompt completo usado para generar la entrega
-├── Catalogo Maestro Requerimientos CU.md  ← catálogo previo del equipo (insumo con colisiones de IDs)
-├── EntregableFinal.pdf                    ← PDF de entregable previo
-├── EntregableProyectoFinal.pdf            ← PDF de entregable previo
-└── entrega/                               ← entrega del trabajo final
-    ├── Documento_Formal.md / .pdf         ← documento maestro (especificación + diseño + pruebas)
-    ├── LEEME.md                           ← guía de lectura de las fases 1 y 2
-    ├── pytest.ini                         ← configura el paquete microcreditos para pytest
-    ├── microcreditos/                     ← código de producción de CU01 y CU03
-    ├── tests/                             ← pruebas escritas antes del código
-    ├── demo/                              ← demos ejecutables de ambos casos de uso
-    ├── diagramas/                         ← DSS/DSD, DCD y grafos de flujo
-    ├── trazabilidad/                      ← matriz, verificación y estado de los CP
-    └── evidencia/                         ← logs de pruebas, cobertura, mutación y resultados
+├── README.md                                    ← este archivo
+├── trabajo_final_is714_cu01_y_cu03 V21.md       ← documento maestro consolidado
+├── Trabajo Final IS714 - CU01 y CU03 V21.pdf    ← versión PDF del documento
+├── Catalogo Maestro Requerimientos CU.md        ← catálogo de requerimientos del equipo
+└── entrega/                                     ← código, pruebas y evidencia
+    ├── pytest.ini                               ← configura el paquete microcreditos para pytest
+    ├── microcreditos/                           ← código de producción de CU01 y CU03
+    ├── tests/                                   ← pruebas escritas antes del código
+    ├── demo/                                    ← demos ejecutables de ambos casos de uso
+    ├── diagramas/                               ← DSS/DSD, DCD y grafos de flujo
+    ├── trazabilidad/                            ← matriz, verificación y estado de los CP
+    └── evidencia/                               ← logs de pytest, cobertura, mutación y resultados
 ```
 
-### Documentos de la raíz
+### Documento consolidado V21
 
-| Archivo | Qué contiene |
-| :--- | :--- |
-| `contexto_IS714_trabajo_final.md` | Reglas aprendidas del curso, casos de uso, catálogo de requerimientos, notación de diagramas, los siete niveles de prueba, listas de chequeo y defectos detectados en entregas anteriores. Es el insumo que se usó para construir la entrega. |
-| `prompt_trabajo_final_CU01_CU03.md` | Prompt de trabajo: rol, misión, reglas inquebrantables, entregables, estructura del documento y criterios de verificación. |
-| `Catalogo Maestro Requerimientos CU.md` | Catálogo anterior del equipo. Se conserva como insumo histórico; sus IDs desde RF17 chocan con los del curso y la decisión de conciliación está en `Documento_Formal.md` §3.2. |
-| `EntregableFinal.pdf`, `EntregableProyectoFinal.pdf` | PDF de entregables anteriores del proyecto. |
-
-### `entrega/Documento_Formal.md`
-
-Documento principal del trabajo. Está organizado así:
+El documento `trabajo_final_is714_cu01_y_cu03 V21.md` está organizado en cinco partes:
 
 | Sección | Contenido |
 | :--- | :--- |
-| 1 | Resumen ejecutivo: hallazgos, supuestos mayores y `[VALIDAR]` que bloquean. |
-| 2 | Alcance, convenciones y significado de las marcas `[VALIDAR]` y `[SUPUESTO]`. |
-| 3 | Catálogo de requerimientos de CU01 y CU03, y conciliación de IDs con el Catálogo Maestro del equipo. |
-| 4 | Un capítulo por caso de uso con caso de uso, diseño GRASP, las siete pruebas, fila de matriz, listas de chequeo, riesgos y marcas. |
-| 5 | Matriz de trazabilidad y matriz de comprobación. |
-| 6 | Prueba de versiones y criterio de entrega acordado antes de probar. |
-| 7 | Registro completo de `[VALIDAR]` (V01–V38) y `[SUPUESTO]` (S01–S14). |
-| 8 | Verificación y autorrevisión contra las reglas del contexto. |
-| 9 | Prompts de construcción con agente (fases 3 en adelante). |
-| Anexos | Evidencia del uso de IA y referencias del curso. |
+| 1 | Especificación de CU01 y CU03, catálogo de requisitos, diseño GRASP, DCD y lista de chequeo del Controlador. |
+| 2 | Pruebas antes de construir: particiones, suites de unidad/componente/sistema, matriz de trazabilidad y listas de chequeo. |
+| 3 | Rendimiento, pruebas de usuario y prueba del camino. |
+| 4 | Construcción asistida por agente: módulos de `microcreditos/` y prompts entregados al agente. |
+| 5 | Validación sin modificar pruebas: entorno, resultados de pytest, pruebas omitidas y cobertura. |
+
+### `Catalogo Maestro Requerimientos CU.md`
+
+Catálogo de requerimientos y matriz de trazabilidad del equipo. La V21 lo usa como referencia para los requisitos de CU01 y CU03. Incluye requerimientos y casos de uso que quedan fuera de este alcance.
 
 ### `entrega/microcreditos/`
 
-Implementación de referencia de los dos casos de uso. No es el diseño completo del sistema: solo el código necesario para satisfacer los contratos que esperan las pruebas.
+Implementación de referencia de los dos casos de uso. No es el diseño completo de la plataforma: solo el código necesario para satisfacer los contratos que esperan las pruebas.
 
 | Archivo | Responsabilidad |
 | :--- | :--- |
@@ -82,7 +79,7 @@ Implementación de referencia de los dos casos de uso. No es el diseño completo
 | `evaluacion.py` | CU03: `Solicitud`, `Evaluacion`, consultores de listas y centrales, `Notificador`, `RegistroSolicitudes` y `ControladorEvaluarSolicitud`. |
 | `__init__.py` | Declaración del paquete. |
 
-Cada clase y decisión conserva en comentarios la marca `[SUPUESTO · Sxx]` o `[VALIDAR con … · Vxx]` que la respalda.
+El código conserva en comentarios las marcas `[SUPUESTO · Sxx]` o `[VALIDAR con … · Vxx]` que respaldan las decisiones principales.
 
 ### `entrega/tests/`
 
@@ -101,7 +98,7 @@ Archivos de apoyo:
 - `conftest.py`: fixtures compartidas; los simulados representan el ambiente de pruebas de cada proveedor externo.
 - `simulados.py`: dobles de prueba de los servicios externos y del reloj. No contiene lógica de producción.
 
-Los CP de **rendimiento, usuario y versión** (CP23–CP27, CP69–CP74 y CP77–CP79) no tienen archivo pytest: se ejecutan en la fase de validación y están descritos en el Documento.
+Los CP de **rendimiento, usuario y versión** (CP23–CP27, CP69–CP74 y CP77–CP79) no tienen archivo pytest: se ejecutan en la fase de validación y están descritos en el documento V21.
 
 Etiquetas de pytest disponibles: `-m humo`, `-m regresion` y `-m hueco`.
 
@@ -114,13 +111,15 @@ Demos de consola que recorren el escenario principal y las extensiones de cada c
 
 ### `entrega/diagramas/`
 
-Diagramas del diseño, en formato editable y renderizado:
+Diagramas del diseño en formato editable y renderizado:
 
 - Por cada diagrama hay `.mmd` (fuente Mermaid), `.png` y `.svg` (renderizados); los DSS, DSD y DCD incluyen además `.drawio` editable.
 - `CU01_DSS`, `CU01_DSD_registrarDatos`, `CU01_DSD_autorizarDatos` y `CU01_DCD`.
 - `CU03_DSS`, `CU03_DSD_evaluarSolicitud` y `CU03_DCD`.
 - `CU01_grafo_autorizarDatos` y `CU03_grafo_decidir`: grafos de flujo de la prueba del camino.
 - Scripts de generación: `mmd_a_drawio.py` (convierte los `.mmd` de DSS/DSD a `.drawio`) y `dcd.py` (genera el `.drawio` y el `.mmd` de cada DCD).
+
+> La V21 referencia las imágenes `CU01_DCD_GRASP.drawio.png` y `CU03_DCD_GRASP.drawio.png`, que no están en el repositorio. Los DCD disponibles son `CU01_DCD.*` y `CU03_DCD.*`.
 
 ### `entrega/trazabilidad/`
 
@@ -131,6 +130,8 @@ Diagramas del diseño, en formato editable y renderizado:
 | `matriz.csv` | La misma matriz en formato CSV. |
 | `estado_pruebas.md` | Relación CP → archivo::función → requerimiento → estado. |
 | `chequeo_ast.py` | Revisión estática de las pruebas: aserciones, CP duplicados y uso indebido de reloj, azar o red. |
+
+> `verificar.py` y `chequeo_ast.py` todavía buscan `entrega/Documento_Formal.md`. Como ese archivo fue reemplazado por la V21, hay que actualizar su ruta antes de volver a ejecutarlos. Mientras tanto, las matrices generadas siguen disponibles en `matriz.md` y `matriz.csv`.
 
 ### `entrega/evidencia/`
 
@@ -172,6 +173,8 @@ python -m pytest -m regresion -q
 
 `pytest.ini` agrega `entrega/` al `PYTHONPATH`, de modo que las pruebas importan `microcreditos` sin modificar los archivos de `tests/`.
 
+Si el comando `python` no existe en el entorno, use `python3`.
+
 ### Demos
 
 ```bash
@@ -184,12 +187,10 @@ python demo/cu03.py
 
 ```bash
 cd entrega
-python trazabilidad/verificar.py             # solo verifica
+python trazabilidad/verificar.py             # requiere actualizar la ruta al documento V21
 python trazabilidad/verificar.py --generar   # además regenera matriz.md y matriz.csv
 python trazabilidad/chequeo_ast.py           # revisión estática de las pruebas
 ```
-
-Si el comando `python` no existe en el entorno, use `python3`.
 
 ### Evidencia de calidad
 
@@ -219,12 +220,30 @@ python dcd.py
 
 ---
 
+## Resultados de pytest
+
+La ejecución más reciente está registrada en `entrega/evidencia/resultados_pytest.md` y resumida en la sección 5 del documento V21.
+
+| Métrica | Resultado |
+| :--- | -: |
+| Pruebas recolectadas | 65 |
+| Pasan | 60 |
+| Fallan | 0 |
+| Errores | 0 |
+| Omitidas | 5 |
+| Cobertura (líneas y ramas) | 99 % |
+
+Pruebas omitidas por huecos `[VALIDAR]`: CP11 (V07), CP16 (V08), CP52 (V19), CP67 (V21) y CP68 (V22).
+
+---
+
 ## Estado actual y pendientes
 
-- **Código y pruebas:** según la evidencia del 3 de diciembre de 2026, hay **60 pruebas que pasan y 5 omitidas** (CP11, CP16, CP52, CP67 y CP68), estas últimas por huecos del requerimiento. La cobertura reportada es del **99 %** de líneas y ramas en `microcreditos/`.
+- **Documento:** la V21 consolida especificación, diseño, pruebas, construcción y validación con evidencia real.
+- **Código y pruebas:** hay **60 pruebas que pasan y 5 omitidas** sobre el código actual de `microcreditos/`. No hay fallos ni errores en pytest.
 - **Alcance incompleto frente a la rúbrica:** se entregan CU01 y CU03; CU02, CU04 y Desembolsar quedan fuera de este trabajo (`V01`).
-- **Marcas abiertas:** el registro completo está en el Documento §7. Los bloqueos principales son `V01` (alcance), `V13` (actor de CU03), `V14` (puntaje mínimo), `V02`/`V03` (qué valida RF01), `V05`/`V20` (servicios caídos), `V21` (cliente sin correo), `V33` (bitácora de RNF07) y `V35` (contratos reales de los proveedores).
-- **Documento vs. código:** `Documento_Formal.md` conserva la verificación de las fases 1 y 2, cuando todavía no existía `microcreditos`. El estado posterior a la construcción está en `evidencia/` y en el Anexo A del propio documento.
-- **Fases 3 a 5:** la construcción ya tiene una implementación de referencia y evidencia; la validación formal, las pruebas reales de rendimiento y usuario, y las conclusiones siguen pendientes.
-
-No se debe afirmar que el trabajo está «aprobado», «completo», «100 % trazable» o «contractual» mientras existan marcas `[VALIDAR]` abiertas.
+- **Marcas abiertas:** el documento conserva marcas `[VALIDAR]` de negocio, integraciones y cumplimiento. No se debe afirmar que el trabajo está «aprobado», «completo», «100 % trazable» o «contractual».
+- **Verificación pendiente de actualizar:** `trazabilidad/verificar.py` y `trazabilidad/chequeo_ast.py` aún apuntan a `entrega/Documento_Formal.md`.
+- **Diagramas pendientes:** la V21 referencia `CU01_DCD_GRASP.drawio.png` y `CU03_DCD_GRASP.drawio.png`, que no existen en `entrega/diagramas/`.
+- **Pruebas no ejecutadas:** rendimiento, usuario y versión siguen planificadas en el documento; no tienen archivo pytest.
+- **Conclusiones:** la V21 termina en la validación y la cobertura; no incluye una sección de recomendaciones y conclusiones.
