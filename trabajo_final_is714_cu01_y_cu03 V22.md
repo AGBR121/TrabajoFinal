@@ -331,6 +331,7 @@ Se aplica prueba de caja blanca con separación estricta de decisiones simples (
 ### 4.2 Plan Técnico Aprobado y Prompts Entregados al Agente Constructor
 
 * **Plan técnico base:** Se utilizó el archivo `plan_trabajo_final_CU01_CU03.md` como guía de planificación y reglas de calidad del trabajo final. **No fue necesario realizar correcciones al plan** antes de ejecutar la construcción de las pruebas ni la implementación de los casos de uso.
+* **Flujo de trabajo y aislamiento de contexto con IA:** Una vez revisado y aprobado el `/plan` por el equipo, en esa misma sesión de Claude se solicitó la generación de los dos prompts especializados presentados a continuación (construcción de pruebas congeladas e implementación de `microcreditos/`). Posteriormente, ambos prompts fueron revisados por el equipo y ejecutados en una **sesión separada de Claude con contexto limpio**, garantizando así independencia entre la fase de planificación/especificación y la fase de construcción, y obligando al agente constructor a guiarse estrictamente por el documento formal y las pruebas congeladas.
 
 #### Prompt 1 — Construcción y Verificación de las Pruebas Congeladas (`tests/`)
 
