@@ -1,0 +1,15 @@
+sequenceDiagram
+  title DSD de CU01 · registrarDatos
+  participant UI as :InterfazApp
+  participant CT as :ControladorRegistrarCliente
+  participant RC as clientes:RegistroClientes
+  UI->>CT: 1: registrarDatos(tipoDocumento, numeroDocumento, nombre, celular, correo)
+  CT->>RC: 1.1: existe(numeroDocumento)
+  RC-->>CT: existe
+  alt existe = verdadero (2a)
+    CT-->>UI: RespuestaRegistro(YA_REGISTRADO)
+  else existe = falso
+    create participant C as c:Cliente
+    CT->>C: 1.2: create(tipoDocumento, numeroDocumento, nombre, celular, correo)
+    CT-->>UI: RespuestaRegistro(AUTORIZACION_REQUERIDA)
+  end

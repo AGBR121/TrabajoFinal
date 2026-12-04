@@ -1,0 +1,17 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.1.1, pluggy-1.6.0 -- /usr/local/bin/python3
+rootdir: /home/claude/w/entrega
+configfile: pytest.ini
+plugins: anyio-4.15.1, platformdirs-4.13.5, cov-7.1.0
+collecting ... collected 8 items
+
+tests/sistema/test_cu03_sistema.py::test_controladorEvaluarSolicitud_escenario_principal PASSED [ 12%]
+tests/sistema/test_cu03_sistema.py::test_controladorEvaluarSolicitud_en_listas_restrictivas PASSED [ 25%]
+tests/sistema/test_cu03_sistema.py::test_controladorEvaluarSolicitud_centrales_sin_respuesta PASSED [ 37%]
+tests/sistema/test_cu03_sistema.py::test_controladorEvaluarSolicitud_puntaje_fuera_de_rango PASSED [ 50%]
+tests/sistema/test_cu03_sistema.py::test_controladorEvaluarSolicitud_puntaje_menor_que_el_minimo PASSED [ 62%]
+tests/sistema/test_cu03_sistema.py::test_controladorEvaluarSolicitud_correo_caido PASSED [ 75%]
+tests/sistema/test_cu03_sistema.py::test_controladorEvaluarSolicitud_cliente_sin_correo_hueco SKIPPED [ 87%]
+tests/sistema/test_cu03_sistema.py::test_controladorEvaluarSolicitud_reevaluar_solicitud_decidida_hueco SKIPPED [100%]
+
+========================= 6 passed, 2 skipped in 0.03s =========================

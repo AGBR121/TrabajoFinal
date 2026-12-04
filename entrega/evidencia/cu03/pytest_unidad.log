@@ -1,0 +1,16 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.1.1, pluggy-1.6.0 -- /usr/local/bin/python3
+rootdir: /home/claude/w/entrega
+configfile: pytest.ini
+plugins: anyio-4.15.1, platformdirs-4.13.5, cov-7.1.0
+collecting ... collected 7 items
+
+tests/unidad/test_cu03_unidad.py::test_solicitud_registrarDecision_aprobada PASSED [ 14%]
+tests/unidad/test_cu03_unidad.py::test_solicitud_registrarDecision_rechazo_guarda_motivo_fecha_y_regla PASSED [ 28%]
+tests/unidad/test_cu03_unidad.py::test_solicitud_rechazo_por_listas_es_solo_para_cumplimiento PASSED [ 42%]
+tests/unidad/test_cu03_unidad.py::test_consultorCentrales_consulta_con_limite_de_10_segundos PASSED [ 57%]
+tests/unidad/test_cu03_unidad.py::test_consultorCentrales_sin_respuesta_lanza_tiempoAgotado PASSED [ 71%]
+tests/unidad/test_cu03_unidad.py::test_notificador_correo_caido_queda_pendiente PASSED [ 85%]
+tests/unidad/test_cu03_unidad.py::test_notificador_entrega_en_app_y_por_correo PASSED [100%]
+
+============================== 7 passed in 0.03s ===============================

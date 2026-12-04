@@ -1,0 +1,25 @@
+sequenceDiagram
+  title DSS de CU01 Registrar cliente
+  actor C as Cliente
+  participant A as :App de microcréditos
+  participant S as Servicio de validación de identidad
+  C->>A: P1: registrarDatos(tipoDocumento, numeroDocumento, nombre, celular, correo)
+  alt 2a: el documento ya está registrado
+    A-->>C: 2a: cliente ya registrado
+  else documento nuevo
+    A-->>C: P2: autorización de tratamiento de datos
+    C->>A: P3: autorizarDatos(acepta)
+    alt 3a: acepta = falso
+      A-->>C: 3a: sin autorización: no se registra
+    else acepta = verdadero
+      A->>S: P4: consultar(tipoDocumento, numeroDocumento, nombre)
+      S-->>A: P4: resultado de la validación
+      alt resultado = VALIDADA
+        A-->>C: P6: cliente registrado
+      else 4a: resultado = NO_VALIDADA
+        A-->>C: 4a: identidad no validada
+      else 4b: el servicio no responde
+        A-->>C: 4b: registro no completado
+      end
+    end
+  end

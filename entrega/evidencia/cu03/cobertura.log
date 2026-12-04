@@ -1,0 +1,22 @@
+...s........................ss.......                                    [100%]
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.13.18-final-0 _______________
+
+Name                          Stmts   Miss Branch BrPart  Cover   Missing
+-------------------------------------------------------------------------
+microcreditos/evaluacion.py     111      1     16      1    98%   69
+-------------------------------------------------------------------------
+TOTAL                           111      1     16      1    98%
+Coverage JSON written to file /tmp/cov03.json
+34 passed, 3 skipped in 0.09s
+
+Por clase (coverage json):
+  MotivoRechazo                  líneas 3/3  ramas 0/0  sin cubrir []  ramas parciales []
+  Solicitud                      líneas 14/15  ramas 5/6  sin cubrir [69]  ramas parciales [[68, 69]]
+  ConsultorListas                líneas 5/5  ramas 0/0  sin cubrir []  ramas parciales []
+  ConsultorCentrales             líneas 9/9  ramas 2/2  sin cubrir []  ramas parciales []
+  Notificador                    líneas 8/8  ramas 0/0  sin cubrir []  ramas parciales []
+  Evaluacion                     líneas 24/24  ramas 8/8  sin cubrir []  ramas parciales []
+  RegistroSolicitudes            líneas 3/3  ramas 0/0  sin cubrir []  ramas parciales []
+  ControladorEvaluarSolicitud    líneas 7/7  ramas 0/0  sin cubrir []  ramas parciales []
+  (módulo)                       líneas 37/37  ramas 0/0  sin cubrir []  ramas parciales []

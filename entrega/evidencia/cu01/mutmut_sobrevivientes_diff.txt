@@ -1,0 +1,114 @@
+## guardar__mutmut_2
+-        raise DocumentoDuplicado(cliente.numeroDocumento)
++        raise DocumentoDuplicado(None)
+## validar__mutmut_15
+-    return "VALIDADA" if respuesta == "VALIDADA" else "NO_VALIDADA"
++    return "VALIDADA" if respuesta == "VALIDADA" else "XXNO_VALIDADAXX"
+## validar__mutmut_16
+-    return "VALIDADA" if respuesta == "VALIDADA" else "NO_VALIDADA"
++    return "VALIDADA" if respuesta == "VALIDADA" else "no_validada"
+## __init____mutmut_2
+-    self.mensaje = mensaje
++    self.mensaje = None
+## registrarDatos__mutmut_3
+-        return RespuestaRegistro("YA_REGISTRADO", "Ya existe un cliente registrado con ese documento.")
++        return RespuestaRegistro("YA_REGISTRADO", None)
+## registrarDatos__mutmut_8
+-        return RespuestaRegistro("YA_REGISTRADO", "Ya existe un cliente registrado con ese documento.")
++        return RespuestaRegistro("YA_REGISTRADO", "XXYa existe un cliente registrado con ese documento.XX")
+## registrarDatos__mutmut_9
+-        return RespuestaRegistro("YA_REGISTRADO", "Ya existe un cliente registrado con ese documento.")
++        return RespuestaRegistro("YA_REGISTRADO", "ya existe un cliente registrado con ese documento.")
+## registrarDatos__mutmut_10
+-        return RespuestaRegistro("YA_REGISTRADO", "Ya existe un cliente registrado con ese documento.")
++        return RespuestaRegistro("YA_REGISTRADO", "YA EXISTE UN CLIENTE REGISTRADO CON ESE DOCUMENTO.")
+## registrarDatos__mutmut_15
+-    self.clienteEnRegistro = Cliente(tipoDocumento, numeroDocumento, nombre, celular, correo)
++    self.clienteEnRegistro = Cliente(tipoDocumento, numeroDocumento, nombre, None, correo)
+## registrarDatos__mutmut_16
+-    self.clienteEnRegistro = Cliente(tipoDocumento, numeroDocumento, nombre, celular, correo)
++    self.clienteEnRegistro = Cliente(tipoDocumento, numeroDocumento, nombre, celular, None)
+## registrarDatos__mutmut_23
+-                             "Autorice el tratamiento de sus datos personales (Ley 1581 de 2012).")
++                             None)
+## registrarDatos__mutmut_28
+-                             "Autorice el tratamiento de sus datos personales (Ley 1581 de 2012).")
++                             "XXAutorice el tratamiento de sus datos personales (Ley 1581 de 2012).XX")
+## registrarDatos__mutmut_29
+-                             "Autorice el tratamiento de sus datos personales (Ley 1581 de 2012).")
++                             "autorice el tratamiento de sus datos personales (ley 1581 de 2012).")
+## registrarDatos__mutmut_30
+-                             "Autorice el tratamiento de sus datos personales (Ley 1581 de 2012).")
++                             "AUTORICE EL TRATAMIENTO DE SUS DATOS PERSONALES (LEY 1581 DE 2012).")
+## autorizarDatos__mutmut_3
+-    self.clienteEnRegistro = None  # en todos los finales se descarta el cliente en registro (§4.1.B.5)
++    self.clienteEnRegistro = ""  # en todos los finales se descarta el cliente en registro (§4.1.B.5)
+## autorizarDatos__mutmut_6
+-        return RespuestaRegistro("SIN_AUTORIZACION", "Sin su autorización no podemos registrarlo.")
++        return RespuestaRegistro("SIN_AUTORIZACION", None)
+## autorizarDatos__mutmut_11
+-        return RespuestaRegistro("SIN_AUTORIZACION", "Sin su autorización no podemos registrarlo.")
++        return RespuestaRegistro("SIN_AUTORIZACION", "XXSin su autorización no podemos registrarlo.XX")
+## autorizarDatos__mutmut_12
+-        return RespuestaRegistro("SIN_AUTORIZACION", "Sin su autorización no podemos registrarlo.")
++        return RespuestaRegistro("SIN_AUTORIZACION", "sin su autorización no podemos registrarlo.")
+## autorizarDatos__mutmut_13
+-        return RespuestaRegistro("SIN_AUTORIZACION", "Sin su autorización no podemos registrarlo.")
++        return RespuestaRegistro("SIN_AUTORIZACION", "SIN SU AUTORIZACIÓN NO PODEMOS REGISTRARLO.")
+## autorizarDatos__mutmut_17
+-        return RespuestaRegistro("SERVICIO_NO_DISPONIBLE", "No pudimos completar el registro. Intente más tarde.")
++        return RespuestaRegistro(None, "No pudimos completar el registro. Intente más tarde.")
+## autorizarDatos__mutmut_18
+-        return RespuestaRegistro("SERVICIO_NO_DISPONIBLE", "No pudimos completar el registro. Intente más tarde.")
++        return RespuestaRegistro("SERVICIO_NO_DISPONIBLE", None)
+## autorizarDatos__mutmut_21
+-        return RespuestaRegistro("SERVICIO_NO_DISPONIBLE", "No pudimos completar el registro. Intente más tarde.")
++        return RespuestaRegistro("XXSERVICIO_NO_DISPONIBLEXX", "No pudimos completar el registro. Intente más tarde.")
+## autorizarDatos__mutmut_22
+-        return RespuestaRegistro("SERVICIO_NO_DISPONIBLE", "No pudimos completar el registro. Intente más tarde.")
++        return RespuestaRegistro("servicio_no_disponible", "No pudimos completar el registro. Intente más tarde.")
+## autorizarDatos__mutmut_23
+-        return RespuestaRegistro("SERVICIO_NO_DISPONIBLE", "No pudimos completar el registro. Intente más tarde.")
++        return RespuestaRegistro("SERVICIO_NO_DISPONIBLE", "XXNo pudimos completar el registro. Intente más tarde.XX")
+## autorizarDatos__mutmut_24
+-        return RespuestaRegistro("SERVICIO_NO_DISPONIBLE", "No pudimos completar el registro. Intente más tarde.")
++        return RespuestaRegistro("SERVICIO_NO_DISPONIBLE", "no pudimos completar el registro. intente más tarde.")
+## autorizarDatos__mutmut_25
+-        return RespuestaRegistro("SERVICIO_NO_DISPONIBLE", "No pudimos completar el registro. Intente más tarde.")
++        return RespuestaRegistro("SERVICIO_NO_DISPONIBLE", "NO PUDIMOS COMPLETAR EL REGISTRO. INTENTE MÁS TARDE.")
+## autorizarDatos__mutmut_30
+-        return RespuestaRegistro("IDENTIDAD_NO_VALIDADA", "No pudimos validar su identidad.")
++        return RespuestaRegistro("IDENTIDAD_NO_VALIDADA", None)
+## autorizarDatos__mutmut_35
+-        return RespuestaRegistro("IDENTIDAD_NO_VALIDADA", "No pudimos validar su identidad.")
++        return RespuestaRegistro("IDENTIDAD_NO_VALIDADA", "XXNo pudimos validar su identidad.XX")
+## autorizarDatos__mutmut_36
+-        return RespuestaRegistro("IDENTIDAD_NO_VALIDADA", "No pudimos validar su identidad.")
++        return RespuestaRegistro("IDENTIDAD_NO_VALIDADA", "no pudimos validar su identidad.")
+## autorizarDatos__mutmut_37
+-        return RespuestaRegistro("IDENTIDAD_NO_VALIDADA", "No pudimos validar su identidad.")
++        return RespuestaRegistro("IDENTIDAD_NO_VALIDADA", "NO PUDIMOS VALIDAR SU IDENTIDAD.")
+## autorizarDatos__mutmut_40
+-        return RespuestaRegistro("YA_REGISTRADO", "Ya existe un cliente registrado con ese documento.")
++        return RespuestaRegistro("YA_REGISTRADO", None)
+## autorizarDatos__mutmut_45
+-        return RespuestaRegistro("YA_REGISTRADO", "Ya existe un cliente registrado con ese documento.")
++        return RespuestaRegistro("YA_REGISTRADO", "XXYa existe un cliente registrado con ese documento.XX")
+## autorizarDatos__mutmut_46
+-        return RespuestaRegistro("YA_REGISTRADO", "Ya existe un cliente registrado con ese documento.")
++        return RespuestaRegistro("YA_REGISTRADO", "ya existe un cliente registrado con ese documento.")
+## autorizarDatos__mutmut_47
+-        return RespuestaRegistro("YA_REGISTRADO", "Ya existe un cliente registrado con ese documento.")
++        return RespuestaRegistro("YA_REGISTRADO", "YA EXISTE UN CLIENTE REGISTRADO CON ESE DOCUMENTO.")
+## autorizarDatos__mutmut_49
+-    return RespuestaRegistro("REGISTRADO", "Quedó registrado.")
++    return RespuestaRegistro("REGISTRADO", None)
+## autorizarDatos__mutmut_54
+-    return RespuestaRegistro("REGISTRADO", "Quedó registrado.")
++    return RespuestaRegistro("REGISTRADO", "XXQuedó registrado.XX")
+## autorizarDatos__mutmut_55
+-    return RespuestaRegistro("REGISTRADO", "Quedó registrado.")
++    return RespuestaRegistro("REGISTRADO", "quedó registrado.")
+## autorizarDatos__mutmut_56
+-    return RespuestaRegistro("REGISTRADO", "Quedó registrado.")
++    return RespuestaRegistro("REGISTRADO", "QUEDÓ REGISTRADO.")

@@ -1,0 +1,53 @@
+sequenceDiagram
+  title DSD de CU03 · evaluarSolicitud
+  participant CU02 as :ControladorSolicitarCredito
+  participant CT as :ControladorEvaluarSolicitud
+  participant RS as solicitudes:RegistroSolicitudes
+  participant R as reloj:Reloj
+  participant E as evaluacion:Evaluacion
+  participant S as s:Solicitud
+  participant CL as consultorListas:ConsultorListas
+  participant SL as Servicio de listas restrictivas
+  participant CC as consultorCentrales:ConsultorCentrales
+  participant CR as Centrales de riesgo
+  participant N as notificador:Notificador
+  participant PC as Proveedor de correo
+  CU02->>CT: 1: evaluarSolicitud(numeroSolicitud)
+  CT->>RS: 1.1: buscar(numeroSolicitud)
+  RS-->>CT: s
+  CT->>R: 1.2: ahora()
+  R-->>CT: fechaHora
+  CT->>E: 1.3: evaluar(s, fechaHora)
+  E->>S: 1.3.1: documentoCliente()
+  S-->>E: documento
+  E->>CL: 1.3.2: consultar(documento)
+  CL->>SL: 1.3.2.1: consultar(documento)
+  SL-->>CL: enListas
+  CL-->>E: enListas
+  opt no está en listas
+    E->>CC: 1.3.3: consultar(documento)
+    CC->>CR: 1.3.3.1: consultar(documento, timeout)
+    alt responde con un puntaje entre 0 y 1000
+      CR-->>CC: puntaje
+      CC-->>E: puntaje
+    else 2a: no responde en 10 s
+      CC-->>E: TiempoAgotado
+    else 2b: puntaje fuera de 0 a 1000
+      CC-->>E: PuntajeFueraDeRango
+    end
+  end
+  E->>E: 1.3.4: decidir(enListas, respondieron, puntaje, minimo)
+  E->>S: 1.3.5: registrarDecision(decision, fechaHora, regla, puntaje)
+  opt decision = Rechazada (1a, 3a)
+    create participant M as m:MotivoRechazo
+    S->>M: 1.3.5.1: create(regla, fechaHora, soloCumplimiento)
+  end
+  E->>N: 1.3.6: notificarDecision(numeroSolicitud, cliente, mensaje)
+  N->>PC: 1.3.6.1: enviar(correo, mensaje)
+  opt 4a: el correo falla
+    PC-->>N: error de entrega
+    Note over N: agrega numeroSolicitud a pendientes
+  end
+  E-->>CT: decision
+  CT->>RS: 1.4: guardar(s)
+  CT-->>CU02: decision

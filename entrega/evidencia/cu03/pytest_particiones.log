@@ -1,0 +1,19 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.1.1, pluggy-1.6.0 -- /usr/local/bin/python3
+rootdir: /home/claude/w/entrega
+configfile: pytest.ini
+plugins: anyio-4.15.1, platformdirs-4.13.5, cov-7.1.0
+collecting ... collected 10 items
+
+tests/particiones/test_cu03_particiones.py::test_evaluacion_decidir_segun_puntaje_minimo[CP41] PASSED [ 10%]
+tests/particiones/test_cu03_particiones.py::test_evaluacion_decidir_segun_puntaje_minimo[CP42] PASSED [ 20%]
+tests/particiones/test_cu03_particiones.py::test_evaluacion_decidir_segun_puntaje_minimo[CP43] PASSED [ 30%]
+tests/particiones/test_cu03_particiones.py::test_evaluacion_decidir_segun_puntaje_minimo[CP44] PASSED [ 40%]
+tests/particiones/test_cu03_particiones.py::test_evaluacion_decidir_en_los_extremos_del_rango[CP45] PASSED [ 50%]
+tests/particiones/test_cu03_particiones.py::test_evaluacion_decidir_en_los_extremos_del_rango[CP46] PASSED [ 60%]
+tests/particiones/test_cu03_particiones.py::test_consultorCentrales_acepta_puntajes_del_rango[CP48] PASSED [ 70%]
+tests/particiones/test_cu03_particiones.py::test_consultorCentrales_acepta_puntajes_del_rango[CP49] PASSED [ 80%]
+tests/particiones/test_cu03_particiones.py::test_consultorCentrales_rechaza_puntajes_fuera_de_rango[CP47] PASSED [ 90%]
+tests/particiones/test_cu03_particiones.py::test_consultorCentrales_rechaza_puntajes_fuera_de_rango[CP50] PASSED [100%]
+
+============================== 10 passed in 0.02s ==============================

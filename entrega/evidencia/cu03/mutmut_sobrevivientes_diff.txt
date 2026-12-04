@@ -1,0 +1,21 @@
+## __init____mutmut_3
+-    self.monto = monto  # Decimal; CU03 solo lo transporta
++    self.monto = None  # Decimal; CU03 solo lo transporta
+## __init____mutmut_5
+-    self.puntaje = None
++    self.puntaje = ""
+## documentoCliente__mutmut_2
+-        raise SolicitudIncompleta(self.numero)
++        raise SolicitudIncompleta(None)
+## registrarDecision__mutmut_2
+-        raise TransicionInvalida(f"{self.numero}: {self.estado} → {decision}")
++        raise TransicionInvalida(None)
+## consultar__mutmut_11
+-        raise PuntajeFueraDeRango(puntaje)
++        raise PuntajeFueraDeRango(None)
+## evaluar__mutmut_9
+-            respondieron = False
++            respondieron = None
+## evaluar__mutmut_26
+-    regla = "RF04" if enListas else ("RF23" if decision == RECHAZADA else None)
++    regla = "RF04" if enListas else ("RF23" if (decision == RECHAZADA) or True else None)

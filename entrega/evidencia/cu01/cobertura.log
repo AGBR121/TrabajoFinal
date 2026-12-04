@@ -1,0 +1,20 @@
+..........s......s..........                                             [100%]
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.13.18-final-0 _______________
+
+Name                        Stmts   Miss Branch BrPart  Cover   Missing
+-----------------------------------------------------------------------
+microcreditos/clientes.py      89      1     12      0    99%   108
+-----------------------------------------------------------------------
+TOTAL                          89      1     12      0    99%
+26 passed, 2 skipped in 0.07s
+
+Por clase (coverage json):
+  AutorizacionDatos              líneas 1/1  ramas 0/0  sin cubrir []
+  Cliente                        líneas 14/14  ramas 2/2  sin cubrir []
+  RegistroClientes               líneas 7/7  ramas 2/2  sin cubrir []
+  ValidadorIdentidad             líneas 6/6  ramas 0/0  sin cubrir []
+  Reloj                          líneas 0/1  ramas 0/0  sin cubrir [108]
+  RespuestaRegistro              líneas 2/2  ramas 0/0  sin cubrir []
+  ControladorRegistrarCliente    líneas 26/26  ramas 8/8  sin cubrir []
+  (módulo)                       líneas 32/32  ramas 0/0  sin cubrir []

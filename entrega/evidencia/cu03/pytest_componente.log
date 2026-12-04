@@ -1,0 +1,19 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.1.1, pluggy-1.6.0 -- /usr/local/bin/python3
+rootdir: /home/claude/w/entrega
+configfile: pytest.ini
+plugins: anyio-4.15.1, platformdirs-4.13.5, cov-7.1.0
+collecting ... collected 10 items
+
+tests/componente/test_cu03_componente.py::test_evaluacion_centrales_sin_respuesta_van_a_revision_manual PASSED [ 10%]
+tests/componente/test_cu03_componente.py::test_evaluacion_respuesta_tardia_de_centrales_hueco SKIPPED [ 20%]
+tests/componente/test_cu03_componente.py::test_evaluacion_puntaje_fuera_de_rango_va_a_revision_manual PASSED [ 30%]
+tests/componente/test_cu03_componente.py::test_evaluacion_puntaje_1000_se_decide PASSED [ 40%]
+tests/componente/test_cu03_componente.py::test_evaluacion_solicitud_sin_cliente_no_consulta_ni_notifica PASSED [ 50%]
+tests/componente/test_cu03_componente.py::test_evaluacion_correo_caido_conserva_decision PASSED [ 60%]
+tests/componente/test_cu03_componente.py::test_evaluacion_consulta_con_el_documento_del_cliente PASSED [ 70%]
+tests/componente/test_cu03_componente.py::test_evaluacion_listas_sin_respuesta_no_aprueba PASSED [ 80%]
+tests/componente/test_cu03_componente.py::test_evaluacion_en_listas_y_centrales_caidas_rechaza PASSED [ 90%]
+tests/componente/test_cu03_componente.py::test_evaluacion_500_evaluaciones_no_pierden_notificaciones PASSED [100%]
+
+========================= 9 passed, 1 skipped in 0.03s =========================

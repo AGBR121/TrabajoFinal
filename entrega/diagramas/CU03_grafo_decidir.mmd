@@ -1,0 +1,19 @@
+flowchart TD
+  n1{"1: ¿enListas?"}
+  n2["2: Rechazada"]
+  n3{"3: ¿no respondieron?"}
+  n4["4: En revisión manual"]
+  n5{"5: ¿puntaje ≥ minimo?"}
+  n6["6: Aprobada"]
+  n7["7: Rechazada"]
+  n8(("8: fin"))
+  n1 -- sí --> n2
+  n1 -- no --> n3
+  n3 -- sí --> n4
+  n3 -- no --> n5
+  n5 -- sí --> n6
+  n5 -- no --> n7
+  n2 --> n8
+  n4 --> n8
+  n6 --> n8
+  n7 --> n8

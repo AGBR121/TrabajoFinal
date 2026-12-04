@@ -1,0 +1,25 @@
+sequenceDiagram
+  title DSS de CU03 Evaluar solicitud
+  actor C as Cliente
+  participant A as :App de microcréditos
+  participant L as Servicio de listas restrictivas
+  participant CR as Centrales de riesgo
+  participant M as Proveedor de correo
+  C->>A: inicio: CU02 P7: autorizarYEnviar()
+  A->>L: P1: consultar(documento)
+  L-->>A: P1: enListas
+  opt no está en listas (1a omite este paso)
+    A->>CR: P2: consultar(documento, timeout)
+    alt responde con un puntaje entre 0 y 1000
+      CR-->>A: P2: puntaje
+    else 2a: no responde en 10 s
+      Note over A,CR: 2a: sin respuesta en 10 s
+    else 2b: puntaje fuera de 0 a 1000
+      CR-->>A: 2b: puntaje fuera de 0 a 1000
+    end
+  end
+  A-->>C: P4: decisión en la app
+  A->>M: P4: enviar(correo, mensaje)
+  opt 4a: el correo no se entrega
+    M-->>A: 4a: error de entrega
+  end

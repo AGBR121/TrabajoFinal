@@ -1,0 +1,57 @@
+classDiagram
+  direction LR
+  class ControladorEvaluarSolicitud {
+    evaluarSolicitud(numeroSolicitud) str
+  }
+  class Reloj {
+    ahora() datetime
+  }
+  class RegistroSolicitudes {
+    buscar(numeroSolicitud) Solicitud
+    guardar(solicitud)
+  }
+  class Evaluacion {
+    puntajeMinimo
+    evaluar(solicitud, fechaHora) str
+    decidir(enListas, respondieron, puntaje, minimo) str
+  }
+  class ConsultorListas {
+    consultar(documento) bool
+  }
+  class ConsultorCentrales {
+    tiempoMaximoSegundos
+    consultar(documento) int
+  }
+  class Notificador {
+    buzonApp
+    pendientes
+    notificarDecision(numeroSolicitud, cliente, mensaje)
+  }
+  class Solicitud {
+    numero
+    monto
+    estado
+    puntaje
+    documentoCliente() str
+    registrarDecision(decision, fechaHora, regla, puntaje)
+  }
+  class MotivoRechazo {
+    regla
+    fechaHora
+    soloCumplimiento
+  }
+  class Cliente {
+    numeroDocumento
+    correo
+  }
+  ControladorEvaluarSolicitud --> "1" RegistroSolicitudes : solicitudes
+  ControladorEvaluarSolicitud --> "1" Evaluacion : evaluacion
+  ControladorEvaluarSolicitud --> "1" Reloj : reloj
+  RegistroSolicitudes --> "0..*" Solicitud : registradas
+  Evaluacion --> "1" ConsultorListas : consultorListas
+  Evaluacion --> "1" ConsultorCentrales : consultorCentrales
+  Evaluacion --> "1" Notificador : notificador
+  Solicitud --> "1" Cliente : solicitante
+  Solicitud --> "0..1" MotivoRechazo : motivoRechazo
+  Evaluacion ..> Solicitud
+  Notificador ..> Cliente

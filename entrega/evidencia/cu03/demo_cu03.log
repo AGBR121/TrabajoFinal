@@ -1,0 +1,32 @@
+
+=== Escenario principal: aprobada  [CP61]
+  evaluarSolicitud('S-0001') → Aprobada · puntaje guardado: 800 · consultas a centrales: 1
+  Buzón de la app: [('S-0001', 'Su solicitud de crédito fue aprobada.')]
+  Correos enviados: [('luis@correo.co', 'Su solicitud de crédito fue aprobada.')] · pendientes de reenvío: []
+
+=== Extensión 1a: aparece en listas restrictivas (RF04, RF11, RF18)  [CP62, CP75]
+  evaluarSolicitud('S-0001') → Rechazada · puntaje guardado: None · consultas a centrales: 0
+  Motivo: regla RF04, 2027-03-15 10:30:00, solo cumplimiento: True
+  Buzón de la app: [('S-0001', 'Su solicitud de crédito no fue aprobada.')]
+  Correos enviados: [('luis@correo.co', 'Su solicitud de crédito no fue aprobada.')] · pendientes de reenvío: []
+
+=== Extensión 2a: centrales sin respuesta en 10 s (RF10)  [CP63, CP51]
+  evaluarSolicitud('S-0001') → En revisión manual · puntaje guardado: None · consultas a centrales: 1
+  Buzón de la app: [('S-0001', 'Su solicitud quedó en revisión; le avisaremos la decisión.')]
+  Correos enviados: [('luis@correo.co', 'Su solicitud quedó en revisión; le avisaremos la decisión.')] · pendientes de reenvío: []
+
+=== Extensión 2b: puntaje fuera de 0 a 1000 (RF24)  [CP64, CP53]
+  evaluarSolicitud('S-0001') → En revisión manual · puntaje guardado: None · consultas a centrales: 1
+  Buzón de la app: [('S-0001', 'Su solicitud quedó en revisión; le avisaremos la decisión.')]
+  Correos enviados: [('luis@correo.co', 'Su solicitud quedó en revisión; le avisaremos la decisión.')] · pendientes de reenvío: []
+
+=== Extensión 3a: puntaje menor que el mínimo (RF23, RF11)  [CP65, CP42]
+  evaluarSolicitud('S-0001') → Rechazada · puntaje guardado: 450 · consultas a centrales: 1
+  Motivo: regla RF23, 2027-03-15 10:30:00, solo cumplimiento: False
+  Buzón de la app: [('S-0001', 'Su solicitud de crédito no fue aprobada.')]
+  Correos enviados: [('luis@correo.co', 'Su solicitud de crédito no fue aprobada.')] · pendientes de reenvío: []
+
+=== Extensión 4a: correo caído (RF25)  [CP66, CP56]
+  evaluarSolicitud('S-0001') → Aprobada · puntaje guardado: 800 · consultas a centrales: 1
+  Buzón de la app: [('S-0001', 'Su solicitud de crédito fue aprobada.')]
+  Correos enviados: [] · pendientes de reenvío: ['S-0001']

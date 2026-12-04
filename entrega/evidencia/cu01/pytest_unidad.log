@@ -1,0 +1,14 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.1.1, pluggy-1.6.0 -- /usr/local/bin/python3
+rootdir: /home/claude/w/entrega
+configfile: pytest.ini
+plugins: anyio-4.15.1, platformdirs-4.13.5, cov-7.1.0
+collecting ... collected 5 items
+
+tests/unidad/test_cu01_unidad.py::test_cliente_autorizarTratamiento_guarda_fecha_y_hora PASSED [ 20%]
+tests/unidad/test_cu01_unidad.py::test_cliente_nuevo_queda_pendiente_de_validacion PASSED [ 40%]
+tests/unidad/test_cu01_unidad.py::test_validadorIdentidad_sin_respuesta_lanza_servicioNoDisponible PASSED [ 60%]
+tests/unidad/test_cu01_unidad.py::test_registroClientes_existe_despues_de_guardar PASSED [ 80%]
+tests/unidad/test_cu01_unidad.py::test_registroClientes_rechaza_documento_duplicado PASSED [100%]
+
+============================== 5 passed in 0.02s ===============================

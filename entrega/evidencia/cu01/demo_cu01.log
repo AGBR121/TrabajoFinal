@@ -1,0 +1,21 @@
+
+=== Escenario principal: registro completo  [CP18, CP33]
+  registrarDatos(Ana)          → AUTORIZACION_REQUERIDA: Autorice el tratamiento de sus datos personales (Ley 1581 de 2012).
+  autorizarDatos(True)         → REGISTRADO: Quedó registrado.
+  Estado: Identidad validada · autorización: 2027-03-15 10:30:00 · consultas al servicio: 1
+
+=== Extensión 2a: documento ya registrado (RF22)  [CP19]
+  registrarDatos(mismo doc.)   → YA_REGISTRADO: Ya existe un cliente registrado con ese documento.
+  Clientes guardados: 1 · consultas al servicio: 1
+
+=== Extensión 3a: el cliente no autoriza (RNF02)  [CP20, CP29]
+  autorizarDatos(False)        → SIN_AUTORIZACION: Sin su autorización no podemos registrarlo.
+  Clientes guardados: 0 · consultas al servicio: 0
+
+=== Extensión 4a: identidad no validada (RF01)  [CP21, CP31]
+  autorizarDatos(True)         → IDENTIDAD_NO_VALIDADA: No pudimos validar su identidad.
+  ¿Existe 1088000001? False
+
+=== Extensión 4b: el servicio no responde (RF01) · mensaje [VALIDAR · V05]  [CP22, CP30]
+  autorizarDatos(True)         → SERVICIO_NO_DISPONIBLE: No pudimos completar el registro. Intente más tarde.
+  ¿Existe 1088000001? False

@@ -1,0 +1,15 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.1.1, pluggy-1.6.0 -- /usr/local/bin/python3
+rootdir: /home/claude/w/entrega
+configfile: pytest.ini
+plugins: anyio-4.15.1, platformdirs-4.13.5, cov-7.1.0
+collecting ... collected 6 items
+
+tests/camino/test_cu01_camino.py::test_controladorRegistrarCliente_autorizarDatos_camino_C1_sin_registro_en_curso PASSED [ 16%]
+tests/camino/test_cu01_camino.py::test_controladorRegistrarCliente_autorizarDatos_camino_C2_no_acepta PASSED [ 33%]
+tests/camino/test_cu01_camino.py::test_controladorRegistrarCliente_autorizarDatos_camino_C3_servicio_no_disponible PASSED [ 50%]
+tests/camino/test_cu01_camino.py::test_controladorRegistrarCliente_autorizarDatos_camino_C4_identidad_no_validada PASSED [ 66%]
+tests/camino/test_cu01_camino.py::test_controladorRegistrarCliente_autorizarDatos_camino_C5_documento_duplicado_al_guardar PASSED [ 83%]
+tests/camino/test_cu01_camino.py::test_controladorRegistrarCliente_autorizarDatos_camino_C6_registrado PASSED [100%]
+
+============================== 6 passed in 0.03s ===============================

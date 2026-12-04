@@ -1,0 +1,53 @@
+
+== CU01 (clientes.py)
+- Invertir condición: no acepta → acepta: MUERTO por 11 prueba(s)
+    test_controladorRegistrarCliente_autorizarDatos_camino_C2_no_acepta
+    test_controladorRegistrarCliente_autorizarDatos_camino_C4_identidad_no_validada
+    test_controladorRegistrarCliente_autorizarDatos_camino_C5_documento_duplicado_al_guardar
+    test_controladorRegistrarCliente_autorizarDatos_camino_C6_registrado
+    test_controladorRegistrarCliente_envia_al_servicio_los_datos_correctos
+    test_controladorRegistrarCliente_registros_intercalados_no_duplican
+    test_controladorRegistrarCliente_servicio_caido_no_guarda_nada
+    test_controladorRegistrarCliente_escenario_principal
+    test_controladorRegistrarCliente_documento_ya_registrado
+    test_controladorRegistrarCliente_sin_autorizacion_no_trata_datos
+    test_controladorRegistrarCliente_identidad_no_validada
+- Quitar validación RNF02 en validarIdentidad: MUERTO por 1 prueba(s)
+    test_cliente_validarIdentidad_sin_autorizacion_no_consulta
+- Mala comprensión: todo lo que no sea NO_VALIDADA valida: MUERTO por 2 prueba(s)
+    test_controladorRegistrarCliente_respuesta_desconocida_no_registra
+    test_cliente_validarIdentidad_respuesta_desconocida_no_valida
+- Quitar verificación RF22 en registrarDatos: MUERTO por 1 prueba(s)
+    test_controladorRegistrarCliente_documento_ya_registrado
+- Cambiar literal de estado [S12]: MUERTO por 2 prueba(s)
+    test_cliente_validarIdentidad_sin_respuesta_queda_pendiente
+    test_cliente_nuevo_queda_pendiente_de_validacion
+- No descartar el cliente en registro: SOBREVIVE
+
+== CU03 (evaluacion.py)
+- Cambiar >= por > en el mínimo (RF23): MUERTO por 1 prueba(s)
+    test_evaluacion_decidir_segun_puntaje_minimo[CP43]
+- Cambiar <= por < en el borde inferior (RF02): MUERTO por 1 prueba(s)
+    test_consultorCentrales_acepta_puntajes_del_rango[CP48]
+- Invertir condición: consultar centrales solo si está en listas: MUERTO por 11 prueba(s)
+    test_evaluacion_centrales_sin_respuesta_van_a_revision_manual
+    test_evaluacion_puntaje_fuera_de_rango_va_a_revision_manual
+    test_evaluacion_puntaje_1000_se_decide
+    test_evaluacion_correo_caido_conserva_decision
+    test_evaluacion_consulta_con_el_documento_del_cliente
+    test_evaluacion_500_evaluaciones_no_pierden_notificaciones
+    test_controladorEvaluarSolicitud_escenario_principal
+    test_controladorEvaluarSolicitud_centrales_sin_respuesta
+    test_controladorEvaluarSolicitud_puntaje_fuera_de_rango
+    test_controladorEvaluarSolicitud_puntaje_menor_que_el_minimo
+    test_controladorEvaluarSolicitud_correo_caido
+- Quitar validación de rango (RF24): MUERTO por 4 prueba(s)
+    test_evaluacion_puntaje_fuera_de_rango_va_a_revision_manual
+    test_consultorCentrales_rechaza_puntajes_fuera_de_rango[CP47]
+    test_consultorCentrales_rechaza_puntajes_fuera_de_rango[CP50]
+    test_controladorEvaluarSolicitud_puntaje_fuera_de_rango
+- Mensaje de rechazo que revela las listas (RF18): MUERTO por 1 prueba(s)
+    test_controladorEvaluarSolicitud_en_listas_restrictivas
+- Motivo reservado para la regla equivocada (RF18): MUERTO por 2 prueba(s)
+    test_controladorEvaluarSolicitud_en_listas_restrictivas
+    test_solicitud_rechazo_por_listas_es_solo_para_cumplimiento

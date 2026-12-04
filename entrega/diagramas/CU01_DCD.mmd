@@ -1,0 +1,44 @@
+classDiagram
+  direction LR
+  class ControladorRegistrarCliente {
+    registrarDatos(tipoDocumento, numeroDocumento, nombre, celular, correo) RespuestaRegistro
+    autorizarDatos(acepta) RespuestaRegistro
+  }
+  class RespuestaRegistro {
+    resultado
+    mensaje
+  }
+  class RegistroClientes {
+    existe(numeroDocumento) bool
+    guardar(cliente)
+    buscar(numeroDocumento) Cliente
+    cantidad() int
+  }
+  class Reloj {
+    ahora() datetime
+  }
+  class Cliente {
+    tipoDocumento
+    numeroDocumento
+    nombre
+    celular
+    correo
+    estado
+    autorizarTratamiento(fechaHora)
+    validarIdentidad(validador) str
+    tieneAutorizacion() bool
+  }
+  class ValidadorIdentidad {
+    validar(tipoDocumento, numeroDocumento, nombre) str
+  }
+  class AutorizacionDatos {
+    fechaHora
+  }
+  ControladorRegistrarCliente --> "1" RegistroClientes : clientes
+  ControladorRegistrarCliente --> "1" ValidadorIdentidad : validador
+  ControladorRegistrarCliente --> "1" Reloj : reloj
+  ControladorRegistrarCliente --> "0..1" Cliente : clienteEnRegistro
+  RegistroClientes --> "0..*" Cliente : registrados
+  Cliente --> "0..1" AutorizacionDatos : autorizacion
+  Cliente ..> ValidadorIdentidad
+  ControladorRegistrarCliente ..> RespuestaRegistro

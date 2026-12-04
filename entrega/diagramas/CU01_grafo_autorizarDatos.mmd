@@ -1,0 +1,29 @@
+flowchart TD
+  n1{"1: ¿clienteEnRegistro es nulo?"}
+  n2["2: lanzar SinRegistroEnCurso"]
+  n3{"3: ¿no acepta?"}
+  n4["4: descartar · SIN_AUTORIZACION"]
+  n5{"5: autorizarTratamiento y validarIdentidad · ¿lanzó ServicioNoDisponible?"}
+  n6["6: descartar · SERVICIO_NO_DISPONIBLE"]
+  n7{"7: ¿resultado ≠ VALIDADA?"}
+  n8["8: descartar · IDENTIDAD_NO_VALIDADA"]
+  n9{"9: guardar · ¿lanzó DocumentoDuplicado?"}
+  n10["10: descartar · YA_REGISTRADO"]
+  n11["11: descartar · REGISTRADO"]
+  n12(("12: fin"))
+  n1 -- sí --> n2
+  n1 -- no --> n3
+  n3 -- sí --> n4
+  n3 -- no --> n5
+  n5 -- sí --> n6
+  n5 -- no --> n7
+  n7 -- sí --> n8
+  n7 -- no --> n9
+  n9 -- sí --> n10
+  n9 -- no --> n11
+  n2 --> n12
+  n4 --> n12
+  n6 --> n12
+  n8 --> n12
+  n10 --> n12
+  n11 --> n12
