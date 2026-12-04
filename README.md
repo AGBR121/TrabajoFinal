@@ -136,6 +136,7 @@ Diagramas del diseño, en formato editable y renderizado:
 
 Resultados reales de la construcción y de la calidad:
 
+- `resultados_pytest.md`: ejecución completa de pytest con resumen, detalle por nivel y motivos de las omisiones.
 - `resultados_cp.md`: resultado de cada CP contra `microcreditos`.
 - `cobertura_total.log` y `cu01/cobertura.log`, `cu03/cobertura.log`: cobertura de líneas y ramas.
 - `cu01/` y `cu03/`: logs de pytest por nivel, demos, complejidad ciclomática (`radon`) y mutación (`mutmut`).
